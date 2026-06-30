@@ -1,0 +1,11 @@
+{
+  "name": "product-exploration-team",
+  "version": "1.0.0",
+  "description": "A virtual product exploration team that researches real user pains on Reddit and frames commercially viable product concepts. Agents: Strategist, Researcher, Pain Analyst, Critic, Synthesiser, Editor.",
+  "author": {
+    "name": "Rustam Pirmagomedov",
+    "url": "https://github.com/rustamfi"
+  },
+  "homepage": "https://github.com/rustamfi/agentic-teams",
+  "tags": ["agents", "workflow", "product", "research", "exploration", "reddit"]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "devops-team",
+  "version": "1.0.0",
+  "description": "A virtual DevOps team that deploys applications and prototypes to Railway. Agents: Deploy Engineer, Infra Architect, Release Manager, Site Reliability.",
+  "author": {
+    "name": "Rustam Pirmagomedov",
+    "url": "https://github.com/rustamfi"
+  },
+  "homepage": "https://github.com/rustamfi/agentic-teams",
+  "tags": ["agents", "workflow", "devops", "deployment", "railway", "infrastructure"]
+}
