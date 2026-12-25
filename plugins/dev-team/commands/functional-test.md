@@ -51,6 +51,7 @@ Then use `AskUserQuestion` only for what is still open:
 - **Features** — if the user did not name a feature, show the feature list and ask what to test: **All features** (recommended), or a selection by area. Say how many features there are, and that all of them can take long in a large app. Ask whether anything is missing from the list.
 - **Intended behaviour** — ask about features marked `unclear`. Without an answer, they are tested, but doubts are reported as questions, not bugs.
 - **Open questions** from the agent, such as which app to test or which test account to use. Ask for the *names* of environment variables that hold credentials, never for the secrets themselves.
+- **Backend logs** — if the tested app uses a Railway backend and the profile does not say the target is confirmed, ask: "Should I also read the Railway logs while testing? I found project <name>, environment <name>, services <names>. I only read them." Offer that target, other matching ones, and "No logs". Say it clearly if the environment is production. Write the answer to the profile.
 - **Missing tools** — offer to install them, as described below.
 
 If the user named a feature and nothing is open or missing, continue without asking.
@@ -74,15 +75,17 @@ Show the exact commands with the question, so that the user knows what will run 
 4. **Manual tools** (Xcode, Android Studio, anything that needs `sudo` or a license to be accepted) — give the user the steps, and ask them to say when it is done or to skip the platform.
 5. **Then continue** with the same features. The user does not need to run the command again. If something could not be checked during discovery because a tool was missing, tell the agent to check it first.
 
+The Railway CLI and its login are optional: without them, testing goes on and the report says the logs were not checked. `railway login` opens a browser, so the user runs it.
+
 A platform the user skips is `SKIPPED`. If no platform is left to test, stop here and explain what is needed. Never uninstall or upgrade tools the user already has without asking.
 
 ## Step 4 — Testing
 
 Using the app and writing tests are two separate stages, so that the app is really used and not only checked by scripts.
 
-**Stage 1 — Hands-on.** Spawn the `dev-team:functional-tester` agent (model: `sonnet`) in **hands-on mode**. Pass it the full profile, the confirmed features and platforms, the user's answers, which installs were approved, and that this is a standalone run. For web, tell it to load the Playwright browser tools with `ToolSearch` first. Screenshots go in `test-results/functional/screenshots/`; do not give it another folder. It uses every feature step by step and returns a check log and the bugs it found.
+**Stage 1 — Hands-on.** Spawn the `dev-team:functional-tester` agent (model: `sonnet`) in **hands-on mode**. Pass it the full profile, the confirmed features and platforms, the user's answers, which installs were approved, the confirmed log source (or that logs are not to be read), and that this is a standalone run. For web, tell it to load the Playwright browser tools with `ToolSearch` first. Screenshots go in `test-results/functional/screenshots/`; do not give it another folder. It uses every feature step by step and returns a check log and the bugs it found.
 
-Check the log before going on. If a feature is missing, a cell is empty, or test files were written instead, send it back for what is missing. Then tell the user which features work and which are broken.
+Check the log before going on. If a feature is missing, the backend logs were neither checked nor explained, a cell is empty, or test files were written instead, send it back for what is missing. Then tell the user which features work and which are broken.
 
 **Stage 2 — Automation.** Spawn the agent again in **automation mode** with the profile, the check log, and the bugs. It saves a repeatable test for every feature, runs them, and returns the full report.
 
@@ -105,8 +108,9 @@ Then present the results:
 2. Status per chosen platform: `PASS`, `FAIL`, or `SKIPPED (reason)`. A platform with a 🔴 or 🟡 bug is `FAIL`. List platforms the user did not choose as "not selected". Never present a skipped platform as passed.
 3. App bugs found, most severe first, each with steps to reproduce and a screenshot path.
 4. Behaviour that may or may not be intended, as questions for the user.
-5. Test files added or changed, and the exact command to run them again.
-6. The path of the full report.
+5. Backend log findings: what was checked, and errors that did not show on screen. If logs were not checked, say why.
+6. Test files added or changed, and the exact command to run them again.
+7. The path of the full report.
 
 Do not fix app bugs in this command. If bugs were found, offer to fix them as a next step.
 

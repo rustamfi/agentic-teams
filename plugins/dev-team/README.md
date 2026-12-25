@@ -51,6 +51,7 @@ Functional testing also needs these tools, only for the platforms you test. **Yo
 | Web | Node.js 20+, [Playwright](https://playwright.dev/) with its Chromium browser. Google Chrome is recommended for exploring. |
 | iOS | macOS, Xcode with a simulator, Java 17+, [Maestro](https://docs.maestro.dev/) |
 | Android | Android SDK with an emulator or device, Java 17+, [Maestro](https://docs.maestro.dev/) |
+| Railway logs (optional) | [Railway CLI](https://docs.railway.com/guides/cli), logged in with `railway login` |
 
 ## Quick Start
 
@@ -98,8 +99,9 @@ First it asks which of the project's apps to test, unless you name one in the co
 2. **Lists every feature and what it is meant to do** — from specs, docs, labels, and code. You confirm the list and choose all features or some. The list is saved to `.claude/functional-test.md`, without secrets, for later runs.
 3. **Asks only what the repo cannot answer** — such as what an unclear feature should do, or which test account to use. If a tool is missing, it offers to install it and then carries on.
 4. **Uses every feature in the running app** — checks the result, that it lasts, and what happens with wrong input, cancelling, and repeated clicks.
-5. **Saves and runs repeatable tests** — Playwright in `e2e/` for web, Maestro in `.maestro/` for iOS and Android. If you already use another framework, such as Cypress or Detox, it extends that instead.
-6. **Reports** — every feature as working, broken, or not tested, and each bug with steps and screenshots, in `test-results/functional/report.md` (or `specs/testing.md` in projects that use dev-team specs).
+5. **Reads the backend logs while testing** (optional) — matches errors to what was done in the app, and finds failures the screen does not show. Works with a local backend, or with a Railway deployment through the Railway CLI (`railway login` first). It asks which project and environment to read, and never changes anything there.
+6. **Saves and runs repeatable tests** — Playwright in `e2e/` for web, Maestro in `.maestro/` for iOS and Android. If you already use another framework, such as Cypress or Detox, it extends that instead.
+7. **Reports** — every feature as working, broken, or not tested, and each bug with steps and screenshots, in `test-results/functional/report.md` (or `specs/testing.md` in projects that use dev-team specs).
 
 It does not edit your app code, and never reports a platform it could not test as passed.
 
