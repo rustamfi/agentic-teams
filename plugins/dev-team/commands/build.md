@@ -1,7 +1,7 @@
 ---
 description: >
   Run the full development team pipeline on a task. Orchestrates PM, Designer, Architect,
-  Backend, Frontend, QA, Security, and optionally UI Tester agents in phases, with user approval gates.
+  Backend, Frontend, QA, Security, and optionally Functional Tester agents in phases, with user approval gates.
 argument-hint: "<task description>"
 ---
 
@@ -28,9 +28,9 @@ You orchestrate this workflow directly — do NOT delegate the entire pipeline t
 
    Default (if user just confirms or says nothing specific): gate 1 only.
 
-5. **If the task has a UI, ask about automated UI tests** in the same `AskUserQuestion` call, as a separate multi-select question:
+5. **If the task has a UI, ask about functional testing** in the same `AskUserQuestion` call, as a separate multi-select question:
 
-   > Run automated UI tests on the finished app? They operate the real app, report bugs, and save repeatable tests, but take extra time and tokens.
+   > Run automated functional tests on the finished app? They use each feature through the UI, check that it works as intended, report bugs, and save repeatable tests, but take extra time and tokens.
    >
    > - **No** ← default
    > - **Web** (Playwright)
@@ -39,7 +39,7 @@ You orchestrate this workflow directly — do NOT delegate the entire pipeline t
 
    Offer only the platforms this project targets. "No" overrides any other selection.
 
-Store the selected gates and UI test platforms in the task plan and respect them throughout the workflow.
+Store the selected gates and functional test platforms in the task plan and respect them throughout the workflow.
 
 ## Phase 1 — Discovery & Specs
 
@@ -75,7 +75,7 @@ Store the selected gates and UI test platforms in the task plan and respect them
 
 ## Phase 5 — Quality & Security
 
-1. Spawn `qa` agent (model: `opus`) and `security` agent (model: `sonnet`) — can run in parallel. If UI test platforms were selected, tell `qa` that UI tests will run in Phase 7. Tell `qa` to write its review and traceability matrix to `specs/testing.md`.
+1. Spawn `qa` agent (model: `opus`) and `security` agent (model: `sonnet`) — can run in parallel. If functional test platforms were selected, tell `qa` that functional tests will run in Phase 7. Tell `qa` to write its review and traceability matrix to `specs/testing.md`.
 2. **Cross-validate findings** before applying fixes:
    - Compare findings against `AGENTS.md` and project documentation
    - Compare against the framework version's actual docs
@@ -91,18 +91,18 @@ Store the selected gates and UI test platforms in the task plan and respect them
 1. **Runtime smoke test**: Start the dev server (`npm run dev` or equivalent), wait for it to be ready, then curl key routes and check for errors in server output. A passing build is NOT sufficient — runtime errors only manifest when the app actually runs. For a mobile app, build it, install it on a simulator or emulator, and confirm it launches without crashing.
 2. If runtime errors are found, route back to implementing agents to fix.
 
-## Phase 7 — UI Testing (skip unless selected in Step 0)
+## Phase 7 — Functional Testing (skip unless selected in Step 0)
 
-1. Spawn `ui-tester` agent (model: `sonnet`) in discovery mode, as a **pipeline run**. Pass the selected platforms, the key flows from `specs/prd.md`, and how the app was started in Phase 6.
+1. Spawn `functional-tester` agent (model: `sonnet`) in discovery mode, as a **pipeline run**. Pass the selected platforms, the features built in this task and the existing features they affect, with their intended behaviour from `specs/prd.md`, and how the app was started in Phase 6.
 2. If it returns open questions, ask the user with `AskUserQuestion`. Offer to install missing tools: show the exact commands, install only what the user approves, check each one works, then continue. For tools marked `manual`, give the user the steps. If the user declines, that platform is `SKIPPED`.
-3. Spawn `ui-tester` again in testing mode with the profile, flows, and answers. It returns a report. Save it yourself as the `## UI Testing` section of `specs/testing.md`, replacing any earlier one, and add its rows to the Traceability Matrix. Leave the rest of the file as it is.
-4. Then resolve every requirement marked `⏳ UI TESTS`: replace the mark with its test and result, or, if no UI test covers it, with `🔴 MISSING` and the reason (for example, platform skipped). Do this even if every platform was skipped.
-5. Cross-validate the reported app bugs against `specs/`, then route confirmed bugs to the implementing agents and re-run the affected UI tests. Maximum 3 iterations. Bugs still open after that are reported to the user, not hidden.
+3. Spawn `functional-tester` again in hands-on mode with the profile, features, and answers. It uses every feature step by step and returns a check log. If a feature is missing or a cell is empty, send it back. Then spawn it in automation mode with the check log and bugs. It saves and runs the tests, and returns a report. Save it yourself as the `## Functional Testing` section of `specs/testing.md`, replacing any earlier one, and add its rows to the Traceability Matrix. Leave the rest of the file as it is.
+4. Then resolve every requirement marked `⏳ FUNCTIONAL TESTS`: replace the mark with its test and result, or, if no functional test covers it, with `🔴 MISSING` and the reason (for example, platform skipped). Do this even if every platform was skipped.
+5. Cross-validate the reported app bugs against `specs/`, then route confirmed bugs to the implementing agents and re-run the affected functional tests. Maximum 3 iterations. Bugs still open after that are reported to the user, not hidden.
 6. After any fix, re-run the unit tests. If a fix touches auth, user data, or APIs, re-run the `security` agent on that change.
 
 ## Phase 8 — Completion
 
-1. Check that no `⏳ UI TESTS` mark is left in `specs/testing.md`. List every `🔴 MISSING` requirement in the summary.
+1. Check that no `⏳ FUNCTIONAL TESTS` mark is left in `specs/testing.md`. List every `🔴 MISSING` requirement in the summary.
 2. Move task plan from `tasks/active/` to `tasks/completed/`.
 3. Present the final traceability summary:
 
@@ -126,7 +126,7 @@ Quality gates passed:
    - [x] Tests written and passing
    - [x] Security reviewed
    - [x] Runtime smoke test passed
-UI tests:
+functional tests:
    - <platform>: PASS / FAIL / SKIPPED (reason), or "not selected"
 Requirements without a test:
    - <REQ-xxx: reason, or "none">
@@ -143,7 +143,7 @@ Requirements without a test:
 - **Keep the user informed** with status updates between agent handoffs.
 - **Preserve context** — when routing to an agent, include relevant outputs from prior agents.
 - **Build passing ≠ app working.** Always run runtime validation.
-- **Skipped ≠ passed.** Never present a skipped UI test platform as passed.
+- **Skipped ≠ passed.** Never present a skipped functional test platform as passed.
 - **Review the review.** Cross-validate QA/Security findings against project docs and framework version.
 
 ## Agent Model Assignment
@@ -156,7 +156,7 @@ Requirements without a test:
 | `backend` | `sonnet` | Focused implementation |
 | `frontend` | `sonnet` | Focused implementation |
 | `security` | `sonnet` | Checklist-driven review |
-| `ui-tester` | `sonnet` | Focused execution, test authoring |
+| `functional-tester` | `sonnet` | Focused execution, test authoring |
 | `architect` | `opus` | Complex system design, trade-off analysis |
 | `qa` | `opus` | Deep reasoning for edge cases, cross-validation |
 

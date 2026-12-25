@@ -1,11 +1,11 @@
 {
   "name": "dev-team",
   "version": "1.1.0",
-  "description": "A virtual software development team with dynamically orchestrated agents: PM, UX/UI, Architect, Backend, Frontend, QA, Security, and UI Tester. Run the full pipeline, invoke individual roles, or test the UI of any web, iOS, or Android project.",
+  "description": "A virtual software development team with dynamically orchestrated agents: PM, UX/UI, Architect, Backend, Frontend, QA, Security, and Functional Tester. Run the full pipeline, invoke individual roles, or check that all features of any web, iOS, or Android app work as intended.",
   "author": {
     "name": "Rustam Pirmagomedov",
     "url": "https://github.com/rustamfi"
   },
   "homepage": "https://github.com/rustamfi/agentic-teams",
-  "tags": ["agents", "workflow", "development", "team", "team-manager", "ui-testing", "playwright", "maestro", "ios", "android"]
+  "tags": ["agents", "workflow", "development", "team", "team-manager", "functional-testing", "playwright", "maestro", "ios", "android"]
 }

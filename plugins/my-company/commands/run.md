@@ -114,15 +114,15 @@ Replicate `/dev-team:build`:
    > 5. QA/Security review
 
    In the same call, if the concept has a UI, ask a separate multi-select question:
-   > Run automated UI tests on the finished app? They take extra time and tokens.
+   > Run automated functional tests on the finished app? They use each feature through the UI and check that it works as intended, but take extra time and tokens.
    > - No — default
    > - Web (Playwright)
    > - iOS simulator (Maestro)
    > - Android (Maestro)
 
-   Offer only the platforms the concept targets. "No" overrides any other selection. If `dev-team:ui-tester` is not in your available subagent types, skip this question and tell the user that UI testing needs dev-team 1.1.0 or later.
+   Offer only the platforms the concept targets. "No" overrides any other selection. If `dev-team:functional-tester` is not in your available subagent types, skip this question and tell the user that functional testing needs dev-team 1.1.0 or later.
 
-2. Create `tasks/active/<task-slug>.md` tracking the task, selected gates, and UI test platforms.
+2. Create `tasks/active/<task-slug>.md` tracking the task, selected gates, and functional test platforms.
 
 3. **Discovery & Specs**:
    - Spawn `dev-team:product-manager` agent (model: `sonnet`) with the formatted task. Produces `specs/prd.md`.
@@ -140,18 +140,18 @@ Replicate `/dev-team:build`:
    - If gate 4 selected: ask for approval.
 
 6. **Quality & Security**:
-   - Spawn `dev-team:qa` agent (model: `opus`) and `dev-team:security` agent (model: `sonnet`) in parallel. If UI test platforms were selected, tell `qa` that UI tests will run later. Tell `qa` to write its review and traceability matrix to `specs/testing.md`.
+   - Spawn `dev-team:qa` agent (model: `opus`) and `dev-team:security` agent (model: `sonnet`) in parallel. If functional test platforms were selected, tell `qa` that functional tests will run later. Tell `qa` to write its review and traceability matrix to `specs/testing.md`.
    - If issues found, route back to implementing agents (max 3 iterations).
    - If gate 5 selected: ask for approval.
 
 7. **Runtime smoke test** — start the dev server, curl key routes, check for errors. For a mobile app, build, install, and launch it on a simulator or emulator.
 
-8. **UI Testing** (only if selected):
-   - Spawn `dev-team:ui-tester` agent (model: `sonnet`) in discovery mode, as a pipeline run, with the selected platforms, key flows, and how the app was started.
+8. **Functional Testing** (only if selected):
+   - Spawn `dev-team:functional-tester` agent (model: `sonnet`) in discovery mode, as a pipeline run, with the selected platforms, the features built in this task and the existing features they affect, with their intended behaviour from `specs/prd.md`, and how the app was started.
    - Ask the user about any open questions. Offer to install missing tools: show the exact commands, install only what the user approves, check each one works, then continue. For tools marked `manual`, give the user the steps. If declined, that platform is `SKIPPED`.
-   - Spawn it again in testing mode with the profile, flows, and answers. It returns a report. Save it yourself as the `## UI Testing` section of `specs/testing.md`, replacing any earlier one, and add its rows to the Traceability Matrix. Leave the rest of the file as it is.
-   - Then resolve every requirement marked `⏳ UI TESTS`: replace the mark with its test and result, or, if no UI test covers it, with `🔴 MISSING` and the reason (for example, platform skipped). Do this even if every platform was skipped. List the missing ones in the final summary.
-   - Route confirmed app bugs to the implementing agents and re-run the affected UI tests (max 3 iterations). Report bugs still open after that.
+   - Spawn `dev-team:functional-tester` again in hands-on mode with the profile, features, and answers. It uses every feature step by step and returns a check log. If a feature is missing or a cell is empty, send it back. Then spawn it in automation mode with the check log and bugs. It saves and runs the tests, and returns a report. Save it yourself as the `## Functional Testing` section of `specs/testing.md`, replacing any earlier one, and add its rows to the Traceability Matrix. Leave the rest of the file as it is.
+   - Then resolve every requirement marked `⏳ FUNCTIONAL TESTS`: replace the mark with its test and result, or, if no functional test covers it, with `🔴 MISSING` and the reason (for example, platform skipped). Do this even if every platform was skipped. List the missing ones in the final summary.
+   - Route confirmed app bugs to the implementing agents and re-run the affected functional tests (max 3 iterations). Report bugs still open after that.
    - After any fix, re-run the unit tests. If a fix touches auth, user data, or APIs, re-run `dev-team:security` on that change.
 
 9. Move task to `tasks/completed/`.
@@ -226,7 +226,7 @@ Topic: <original topic>
 Exploration report: reports/<filename>.md
 Concept selected: <product name>
 Action taken: <build / prototype>
-UI tests: <per platform: PASS / FAIL / SKIPPED (reason), or not selected>
+functional tests: <per platform: PASS / FAIL / SKIPPED (reason), or not selected>
 Requirements without a test: <list with reasons, or none>
 Deployed: <yes (URL) / no / skipped>
 Artifacts produced:

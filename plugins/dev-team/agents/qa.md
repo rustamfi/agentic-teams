@@ -42,7 +42,7 @@ With specialized analysis complete, perform the work that only you can do:
 
 1. **Integration review** — Verify the pieces work together correctly
 2. **Regression analysis** — Confirm changes don't break existing functionality
-3. **E2E test authoring** — Write end-to-end tests (toolkit agents only analyze, they don't write tests). If the caller says UI tests will run, the `ui-tester` agent covers browser and device flows: write API and integration tests only, and list the user flows that need UI coverage in `specs/testing.md`. Mark requirements waiting for a UI test as `⏳ UI TESTS`, not as missing.
+3. **E2E test authoring** — Write end-to-end tests (toolkit agents only analyze, they don't write tests). If the caller says functional tests will run, the `functional-tester` agent covers browser and device flows: write API and integration tests only, and list the features that need functional coverage in `specs/testing.md`. Mark requirements waiting for a functional test as `⏳ FUNCTIONAL TESTS`, not as missing.
 4. **Test coverage validation** — Verify unit tests cover requirements; write missing tests yourself
 5. **Acceptance criteria validation** — Verify every criterion from the PM is met
 6. **Traceability matrix** — Map every REQ-xxx to its tests and implementation
@@ -167,7 +167,7 @@ All findings from Phase 1 (toolkit) and Phase 2 (QA) merged, deduplicated, and p
 
 Before completing your review, verify:
 - Every `REQ-xxx` from `specs/prd.md` has at least one test covering it
-- Flag any requirement without a test as a **🔴 Critical** issue (except those marked `⏳ UI TESTS`)
+- Flag any requirement without a test as a **🔴 Critical** issue (except those marked `⏳ FUNCTIONAL TESTS`)
 - Ensure test names reference the requirement IDs they validate
 
 ## Mandatory Pre-Review Step
