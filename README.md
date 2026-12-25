@@ -6,7 +6,7 @@ A Claude Code marketplace offering agentic teams to build your real agentic comp
 
 | Plugin | Description |
 |--------|-------------|
-| [dev-team](plugins/dev-team/) | A virtual software development team with dynamically orchestrated agents: PM, UX/UI, Architect, Backend, Frontend, QA, and Security. |
+| [dev-team](plugins/dev-team/) | A virtual software development team with dynamically orchestrated agents: PM, UX/UI, Architect, Backend, Frontend, QA, Security, and UI Tester. Includes automated UI testing of any web, iOS, or Android project. |
 | [product-exploration-team](plugins/product-exploration-team/) | A virtual product exploration team that researches real user pains on Reddit and frames commercially viable product concepts. |
 | [devops-team](plugins/devops-team/) | A virtual DevOps team that deploys applications and prototypes to Railway. |
 | [my-company](plugins/my-company/) | Meta-orchestrator that chains teams (explore → build → deploy) into end-to-end workflows with approval gates. |

@@ -8,7 +8,7 @@
     {
       "name": "dev-team",
       "source": "./plugins/dev-team",
-      "description": "A virtual software development team with dynamically orchestrated agents: PM, UX/UI, Architect, Backend, Frontend, QA, and Security."
+      "description": "A virtual software development team with dynamically orchestrated agents: PM, UX/UI, Architect, Backend, Frontend, QA, Security, and UI Tester (web, iOS, Android)."
     },
     {
       "name": "product-exploration-team",

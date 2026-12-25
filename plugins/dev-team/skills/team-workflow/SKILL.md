@@ -2,7 +2,8 @@
 name: team-workflow
 description: >
   Auto-invoked when the user asks for feature development, building something,
-  creating a new system, implementing a feature, or any multi-step development task.
+  creating a new system, implementing a feature, UI testing a web, iOS, or Android app,
+  or any multi-step development task.
   Provides context about the dev-team plugin's agents and workflow.
 ---
 
@@ -13,6 +14,8 @@ This project has a virtual development team available via the `dev-team` plugin.
 ## When to Suggest Using the Team
 
 If the user describes a task that would benefit from multiple perspectives (PM → design → architecture → implementation → testing → security), suggest using `/dev-team:build` to run the full orchestrated pipeline, or a specific agent command for focused work.
+
+If the user wants to test the UI of an existing app, suggest `/dev-team:ui-test`. It works in any repository, including ones not built with this plugin.
 
 ## Available Commands
 
@@ -27,6 +30,7 @@ If the user describes a task that would benefit from multiple perspectives (PM �
 - `/dev-team:qa <task>` — QA: testing and code review
 - `/dev-team:security <task>` — Security: threat modeling and vulnerability review
 - `/dev-team:review <task>` — Run QA + Security review on existing code
+- `/dev-team:ui-test [web|ios|android|all] [flow]` — UI Tester: explore the running app, report bugs, save repeatable tests
 
 ## Spec-First Workflow
 
@@ -67,4 +71,5 @@ The `/dev-team:build` command orchestrates work in phases:
 5. **Implementation** — Backend and Frontend agents build the feature
 6. **QA/Security** — Quality and security review with cross-validation
 7. **Runtime validation** — Smoke test to catch runtime errors
-8. At each phase, pauses for user approval if that gate was selected
+8. **UI testing** — Playwright (web) or Maestro (iOS, Android), only if the user selected it at the start
+9. At each phase, pauses for user approval if that gate was selected

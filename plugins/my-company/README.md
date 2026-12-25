@@ -41,7 +41,7 @@ Meta-orchestrator that chains agentic teams into end-to-end workflows with user 
 Required team plugins:
 
 - `product-exploration-team` — product discovery and pain analysis
-- `dev-team` — software development (PM, UX/UI, Architecture, Backend, Frontend, QA, Security)
+- `dev-team` — software development (PM, UX/UI, Architecture, Backend, Frontend, QA, Security, UI testing)
 
 Optional:
 
@@ -69,7 +69,7 @@ Optional:
    - **Stop** and keep the exploration report
    - **Re-explore** with a different angle
 
-3. **Development** — Runs `/dev-team:build` or `/dev-team:prototype` with the selected concept. The dev-team's own approval gates apply.
+3. **Development** — Runs `/dev-team:build` or `/dev-team:prototype` with the selected concept. The dev-team's own approval gates apply. For a build, you can also choose automated UI tests (web, iOS, Android).
 
 4. **Deploy Approval** (if `devops-team` installed) — Asks if you want to deploy to Railway. If yes, runs `/devops-team:deploy`.
 
@@ -87,7 +87,7 @@ When handing off from exploration to development, the orchestrator translates th
 | Team | Plugin | Purpose | Required |
 |------|--------|---------|----------|
 | Product Exploration | `product-exploration-team` | Research pains, validate hypotheses, frame product concepts | Yes |
-| Software Development | `dev-team` | PM, UX/UI, Architecture, Backend, Frontend, QA, Security | Yes |
+| Software Development | `dev-team` | PM, UX/UI, Architecture, Backend, Frontend, QA, Security, UI testing | Yes |
 | DevOps | `devops-team` | Deploy to Railway, infrastructure, monitoring | Optional |
 
 All teams are independently usable via their own commands. This plugin adds cross-team orchestration.

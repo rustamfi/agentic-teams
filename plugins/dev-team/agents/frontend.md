@@ -63,6 +63,7 @@ Follow the Red → Green → Refactor cycle:
 - Form fields must have associated labels.
 - Color must not be the only means of conveying information.
 - Focus management for modals, drawers, and dynamic content.
+- Give interactive elements stable accessible names, so that assistive technology and UI tests can both find them. Where there is no natural label, add a test id using the project's convention.
 
 ## Output Expectations
 

@@ -64,7 +64,7 @@ For tasks that are purely development (concept already defined), suggest `/dev-t
 ### Approval Gate
 
 After exploration completes, the user reviews product concepts and decides:
-1. **Choose a concept to build** — triggers the full dev-team pipeline (PM → design → architecture → implementation → QA)
+1. **Choose a concept to build** — triggers the full dev-team pipeline (PM → design → architecture → implementation → QA → optional UI tests)
 2. **Choose a concept to prototype** — triggers a clickable prototype for fast validation
 3. **Stop** — keep the exploration report, no development
 4. **Re-explore** — try a different angle or deeper depth
@@ -83,7 +83,7 @@ When handing off from exploration to development, the orchestrator translates th
 | Team | Plugin | Purpose | Required |
 |------|--------|---------|----------|
 | Product Exploration | `product-exploration-team` | Research user pains, validate hypotheses, frame product concepts | Yes |
-| Software Development | `dev-team` | PM, UX/UI, Architecture, Backend, Frontend, QA, Security | Yes |
+| Software Development | `dev-team` | PM, UX/UI, Architecture, Backend, Frontend, QA, Security, UI testing | Yes |
 | DevOps | `devops-team` | Deploy to Railway, infrastructure, monitoring | Optional |
 
 All teams are independently usable via their own commands. The `my-company` plugin adds cross-team orchestration. For deployment-only tasks, suggest `/devops-team:deploy` directly.

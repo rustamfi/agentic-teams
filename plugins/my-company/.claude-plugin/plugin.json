@@ -1,6 +1,6 @@
 {
   "name": "my-company",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Meta-orchestrator that chains agentic teams (product-exploration-team, dev-team, optionally devops-team) into end-to-end workflows with user approval gates between team handoffs.",
   "author": {
     "name": "Rustam Pirmagomedov",
