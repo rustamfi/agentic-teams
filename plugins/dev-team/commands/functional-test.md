@@ -50,15 +50,17 @@ Then use `AskUserQuestion` only for what is still open:
 
 - **Features** — if the user did not name a feature, show the feature list and ask what to test: **All features** (recommended), or a selection by area. Say how many features there are, and that all of them can take long in a large app. Ask whether anything is missing from the list.
 - **Intended behaviour** — ask about features marked `unclear`. Without an answer, they are tested, but doubts are reported as questions, not bugs.
+- **Shared backend** — if the app uses a deployed backend, say that testing will create and delete data there, and ask whether that is fine. Never restart or repair that backend yourself.
 - **Open questions** from the agent, such as which app to test or which test account to use. Ask for the *names* of environment variables that hold credentials, never for the secrets themselves.
 - **Backend logs** — if the tested app uses a Railway backend and the profile does not say the target is confirmed, ask: "Should I also read the Railway logs while testing? I found project <name>, environment <name>, services <names>. I only read them." Offer that target, other matching ones, and "No logs". Say it clearly if the environment is production. Write the answer to the profile.
 - **Missing tools** — offer to install them, as described below.
 
 If the user named a feature and nothing is open or missing, continue without asking.
 
-**Never answer these questions for the user.** If `AskUserQuestion` is not available, write the questions in your message and end your turn there, before any testing. Skip only what the user already answered, in the command or earlier. Two things always need a clear yes from the user, and a README, a config file, or a non-interactive session is not a yes:
+**Never answer these questions for the user.** If `AskUserQuestion` is not available, write the questions in your message and end your turn there, before any testing. Skip only what the user already answered, in the command or earlier. Three things always need a clear yes from the user, and a README, a config file, or a non-interactive session is not a yes:
 
 - **Reading Railway logs.** Without a yes, test without them and report "not checked: not confirmed by the user".
+- **Creating data on a deployed backend.** Without a yes, do not test against it.
 - **Installing anything.**
 
 ### Offer to Install Missing Tools
