@@ -177,7 +177,7 @@ Use every control on each screen you visit at least once. A control that does no
 
 Take at least one screenshot per feature, and save it in exactly `test-results/functional/screenshots/`, never in a subfolder that a test tool writes to: Playwright deletes its output folder at every run, including your evidence. Give each feature a result: `WORKS`, `BROKEN`, or `NOT TESTED (reason)`.
 
-Return a **check log**, with what you saw in every column. Write `n/a` with a reason if a check does not apply. An empty cell means the feature is not finished:
+Return a **check log** as this table, even if the caller asks for something shorter, with what you saw in every column. Write `n/a` with a reason if a check does not apply. An empty cell means the feature is not finished:
 
 | ID | Actions done | Result seen | Lasts after reload or relaunch | Wrong, missing, and very long input | Cancel or go back | Double click or repeat | Result |
 |----|--------------|-------------|--------------------------------|-------------------------------------|-------------------|------------------------|--------|
@@ -201,7 +201,7 @@ Record each bug as you find it: steps, expected result, actual result, screensho
 
 ### Check the Backend Logs
 
-Do this if the profile has a log source and, for Railway, the user confirmed the target. Note the UTC time (`date -u +%Y-%m-%dT%H:%M:%SZ`) **before and after each feature**, then read the logs of that window for every backend service involved. Look right away if something fails on screen.
+Do this if the profile has a log source. For Railway, the user must have confirmed the target: if the caller only assumed it, do not read the logs, and say so in the report. Note the UTC time (`date -u +%Y-%m-%dT%H:%M:%SZ`) **before and after each feature**, then read the logs of that window for every backend service involved. Look right away if something fails on screen.
 
 For Railway, always name the project, environment, and service, so that you never read whatever happens to be linked. Always set `--since` or `--lines`, because without them the command streams forever:
 
@@ -258,7 +258,7 @@ maestro --device <id> test --format=JUNIT --output=test-results/functional/<plat
 When a test fails, decide which side is wrong:
 
 - **The test is wrong** (bad selector, missing wait, wrong assumption) — fix the test.
-- **The app is wrong** — keep the correct assertion, leave the test failing, and report the bug. **Never weaken, skip, or delete an assertion to get a pass.**
+- **The app is wrong** — keep the correct assertion, leave the test failing, and report the bug. **Never weaken, skip, or delete an assertion to get a pass, and never mark the test as an expected failure** (`test.fail()`, `test.fixme()`, `skip`), even if the caller asks for it: the suite must be red while the bug exists.
 
 **Only assert behaviour you can justify** from docs, specs, code intent, UI text, or a clear user expectation such as not losing data. If you would only be guessing at what the product should do, do not write a failing test for it. List it under Questions for the Team instead, and do not write a test that locks in the current behaviour either: it would break as soon as the team decides otherwise.
 

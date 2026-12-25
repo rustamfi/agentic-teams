@@ -56,6 +56,11 @@ Then use `AskUserQuestion` only for what is still open:
 
 If the user named a feature and nothing is open or missing, continue without asking.
 
+**Never answer these questions for the user.** If `AskUserQuestion` is not available, write the questions in your message and end your turn there, before any testing. Skip only what the user already answered, in the command or earlier. Two things always need a clear yes from the user, and a README, a config file, or a non-interactive session is not a yes:
+
+- **Reading Railway logs.** Without a yes, test without them and report "not checked: not confirmed by the user".
+- **Installing anything.**
+
 ### Offer to Install Missing Tools
 
 If the agent returned missing tools, do not just list them. Offer to install them:
@@ -83,11 +88,13 @@ A platform the user skips is `SKIPPED`. If no platform is left to test, stop her
 
 Using the app and writing tests are two separate stages, so that the app is really used and not only checked by scripts.
 
+The agent has its own instructions for how to test, where tests go, and what to return. Pass it facts and the user's decisions, and **do not add instructions that change its method**: no shorter list of checks, no other test folder, and no marking of tests as expected failures.
+
 **Stage 1 — Hands-on.** Spawn the `dev-team:functional-tester` agent (model: `sonnet`) in **hands-on mode**. Pass it the full profile, the confirmed features and platforms, the user's answers, which installs were approved, the confirmed log source (or that logs are not to be read), and that this is a standalone run. For web, tell it to load the Playwright browser tools with `ToolSearch` first. Screenshots go in `test-results/functional/screenshots/`; do not give it another folder. It uses every feature step by step and returns a check log and the bugs it found.
 
-Check the log before going on. If a feature is missing, the backend logs were neither checked nor explained, a cell is empty, or test files were written instead, send it back for what is missing. Then tell the user which features work and which are broken.
+Ask for the complete check log table, and check it before going on. If a feature is missing, the backend logs were neither checked nor explained, a cell is empty, or test files were written instead, send it back for what is missing. Then tell the user which features work and which are broken.
 
-**Stage 2 — Automation.** Spawn the agent again in **automation mode** with the profile, the check log, and the bugs. It saves a repeatable test for every feature, runs them, and returns the full report.
+**Stage 2 — Automation.** Spawn the agent again in **automation mode** with the profile, the check log, and the bugs. It saves a repeatable test for every feature, runs them, and returns the full report. A test that shows a bug must fail. If the suite passes although a feature is `BROKEN`, or bugs are hidden with `test.fail()`, `skip`, or similar, send it back.
 
 If there are more than about 10 features, split them by area and run Stage 1 once per area, one after the other, because they share the same app and device. Tell the user the results after each area. Then run Stage 2 for all areas, and run all saved tests together once at the end.
 
